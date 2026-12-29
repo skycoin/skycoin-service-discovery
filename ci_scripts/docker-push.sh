@@ -19,6 +19,7 @@ function docker_build() {
 	fi
   docker image build \
     --tag=skycoin/service-discovery:"$tag" \
+    -f docker/service-discovery.dockerfile \
      .
 	# revert the changes
 	if [ $(uname -s) == "Linux" ]; then \
